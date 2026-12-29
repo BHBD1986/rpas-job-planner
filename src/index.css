@@ -13,3 +13,89 @@
     @apply bg-slate-50 text-slate-800 font-sans;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   PA 300 Print / PDF report (SP09)
+   Browser Print → Save as PDF produces a clean multi-page Letter document
+   with vector map, tables and charts. App chrome (TopBar / Sidebar / buttons
+   / selectors) is hidden with Tailwind's print:hidden utility and the rules
+   below; no external PDF service or canvas tile capture is used.
+--------------------------------------------------------------------------- */
+@media print {
+  @page {
+    size: letter;
+    margin: 0.5in;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 0 !important;
+    height: auto !important;
+    background: #ffffff !important;
+  }
+
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    color: #0f172a;
+  }
+
+  /* Remove app-shell padding so the report fills the printable page area. */
+  main {
+    padding: 0 !important;
+  }
+
+  .print-report {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+  }
+
+  /* Keep tables, chart blocks, map figures and callouts intact across pages. */
+  .break-inside-avoid,
+  .avoid-break,
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Keep section headings attached to the content that follows. */
+  .report-heading {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .report-page-break {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  table {
+    border-collapse: collapse;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tfoot {
+    display: table-row-group;
+  }
+
+  tr,
+  img,
+  svg {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  a[href]::after {
+    content: '';
+  }
+}

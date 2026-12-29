@@ -108,5 +108,5 @@ All UI subplans (`SP04`–`SP10`) must reuse the primitives built in `SP01` (`sr
 | `SP06` | Done | `deepseek/deepseek-flash` (`--standalone`) | `typecheck` ok, `75/75` tests, `build` ok | Ownership vs. Custom, Recharts Break-Even, TC >25 kg SFOC, 6-tab Catalog Editor, zero `: any` | `SP06 commit` |
 | `SP07` | Done | `deepseek/deepseek-flash` (`--standalone`) | `typecheck` ok, `75/75` tests, `build` ok | Shared planner UI, Planner 1 (UFA/SpeedyDrone), Planner 4 (blank Blue Book + Water-Efficacy + PMRA), zero `: any` | `SP07 commit` |
 | `SP08` | Done | `deepseek/deepseek-flash` (`--standalone`) | `typecheck` ok, `75/75` tests, `build` ok | Planners 2 & 3 (Cu 5%=20x, B 10%=10x, blank Blue Book, YieldGapBadge, Spot vs Whole-Field), zero `: any` | `SP08 commit` |
-| `SP09` | Pending | Antigravity + `opencode/deepseek-v4.1-flash-free` | — | — | — |
+| `SP09` | Done | Antigravity (`493a35d`) + `deepseek/deepseek-flash` (`--standalone`) | `typecheck` ok, `77/77` tests, `build` ok | Pure TS WGS84 SHP/DBF/PRJ + KML + ZIP (shpjs round-trip verified), SVG MapSnapshot, `@media print` PDF report | `SP09 commit` |
 | `SP10` | Pending | Antigravity + `opencode/deepseek-v4.1-flash-free` | — | — | — |

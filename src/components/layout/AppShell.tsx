@@ -7,6 +7,7 @@ import { MapView } from '../map/MapView';
 import { EquipmentWorkbench } from '../equipment/EquipmentWorkbench';
 import { PlannersView } from '../planners/PlannersView';
 import { CatalogEditorModal } from '../catalog/CatalogEditorModal';
+import { ExportCenterView } from '../report/ExportCenterView';
 import { useWorkspaceStore } from '../../store/useWorkspaceStore';
 
 const TAB_PLACEHOLDERS: Record<
@@ -107,6 +108,8 @@ export function AppShell() {
               <MapView />
             ) : activeTab === 'planners' ? (
               <PlannersView />
+            ) : activeTab === 'export' ? (
+              <ExportCenterView />
             ) : (
               <Card
                 title={placeholder.title}
