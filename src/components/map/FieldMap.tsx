@@ -1,11 +1,13 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import '@geoman-io/leaflet-geoman-free';
 import '@geoman-io/leaflet-geoman-free/dist/leaflet-geoman.css';
 import type { Feature, FeatureCollection, GeoJsonObject, Position } from 'geojson';
 import type { FieldRecord, GeoPolygon, ObstacleKind, StagingPoint } from '../../types';
+import type { ImportedLayer } from '../../types/layers';
 import type { BasemapId, MapTool } from './DrawingToolbar';
+import { OverlayCanvasLayer } from './OverlayCanvasLayer';
 
 export interface MapFocusRequest {
   id: number;
@@ -31,6 +33,8 @@ export interface FieldMapProps {
   obstacleKind?: ObstacleKind;
   zoneColor?: string;
   focusRequest?: MapFocusRequest | null;
+  /** Imported vector/image-overlay layers rendered with the shared L.canvas() renderer. */
+  overlayLayers?: readonly ImportedLayer[];
   onToolChange?: (tool: MapTool) => void;
   onCreatePolygon?: (kind: CreatedShapeKind, geometry: GeoPolygon) => void;
   onStagingChange?: (point: StagingPoint) => void;
@@ -309,6 +313,7 @@ export function FieldMap({
   obstacleKind = 'slough',
   zoneColor = '#3b82f6',
   focusRequest = null,
+  overlayLayers = [],
   onToolChange,
   onCreatePolygon,
   onStagingChange,
@@ -319,6 +324,7 @@ export function FieldMap({
 }: FieldMapProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
+  const [mapReady, setMapReady] = useState<L.Map | null>(null);
   const basemapRef = useRef<L.TileLayer | null>(null);
   const registryRef = useRef<Map<string, LayerEntry>>(new Map());
   const lastCommittedRef = useRef<Map<string, string>>(new Map());
@@ -372,6 +378,7 @@ export function FieldMap({
       return;
     }
     mapRef.current = map;
+    setMapReady(map);
 
     // Inline SVG <pattern> used for the red hatched obstacle fill.
     const hatchSvg = createObstacleHatchSvg();
@@ -495,6 +502,7 @@ export function FieldMap({
       }
       if (hatchSvg.parentNode) hatchSvg.parentNode.removeChild(hatchSvg);
       mapRef.current = null;
+      setMapReady(null);
       lastCommittedRef.current.clear();
       currentFieldIdRef.current = null;
       lastFittedRef.current = null;
@@ -894,13 +902,16 @@ export function FieldMap({
   }, [tool, zoneColor]);
 
   return (
-    <div
-      ref={containerRef}
-      className={`relative z-0 h-[420px] w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-100 sm:h-[520px] lg:h-[600px] ${className}`.trim()}
-      role="application"
-      aria-label="Prairie field map"
-      data-testid="field-map"
-    />
+    <>
+      <div
+        ref={containerRef}
+        className={`relative z-0 h-[420px] w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-100 sm:h-[520px] lg:h-[600px] ${className}`.trim()}
+        role="application"
+        aria-label="Prairie field map"
+        data-testid="field-map"
+      />
+      {mapReady && <OverlayCanvasLayer map={mapReady} layers={overlayLayers} />}
+    </>
   );
 }
 

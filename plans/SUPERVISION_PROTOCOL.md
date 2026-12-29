@@ -104,7 +104,7 @@ All UI subplans (`SP04`–`SP10`) must reuse the primitives built in `SP01` (`sr
 | `SP02` | Done | `deepseek/deepseek-flash` | `typecheck` ok, `27/27` tests, `build` ok | 4 files in `src/data/` only; exact Cu/B & herbicide prices; 3 valid Prairie samples; test cleanup in `ae5e372` | `0a487ac` |
 | `SP03` | Done | Antigravity (`ae5e372`) + `deepseek/deepseek-flash` (`--standalone`) | `typecheck` ok, `64/64` tests, `build` ok (237.9 kB) | 7 pure TS engines (zero DOM/React) + 48 strict numeric Vitest assertions; zero unauthorized edits | `SP03 commit` |
 | `SP04` | Done | Antigravity (`4020d66`) + `deepseek/deepseek-flash` (`--standalone`) | `typecheck` ok, `72/72` tests, `build` ok | DLS W1–W6, Turf v7 clipping/ferry, Esri imagery, `L.divIcon`, Geoman draw/edit, zero `: any` | `SP04 commit` |
-| `SP05` | Pending | Antigravity + `opencode/deepseek-v4.1-flash-free` | — | — | — |
+| `SP05` | Done | Antigravity (`9c7186b`) + `deepseek/deepseek-flash` (`--standalone`) | `typecheck` ok, `75/75` tests, `build` ok | ISOXML/SHP/KML/GeoJSON/CSV/PNG importers, Turf yield-gap, `L.canvas()` renderer, rotatable overlay, zero `: any` | `SP05 commit` |
 | `SP06` | Pending | `opencode/deepseek-v4.1-flash-free` | — | — | — |
 | `SP07` | Pending | `opencode/deepseek-v4.1-flash-free` | — | — | — |
 | `SP08` | Pending | `opencode/deepseek-v4.1-flash-free` | — | — | — |

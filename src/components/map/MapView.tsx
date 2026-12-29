@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { X } from 'lucide-react';
+import { Upload, X } from 'lucide-react';
 import { Button, CalloutBanner, Card } from '../ui';
 import { useWorkspaceStore } from '../../store/useWorkspaceStore';
 import { createId } from '../../store/defaults';
@@ -8,6 +8,8 @@ import { formatArea } from '../../engine/units';
 import type {
   FieldRecord,
   GeoPolygon,
+  ImageOverlayPlacement,
+  ImportedLayer,
   ObstacleKind,
   StagingPoint,
   UnitSystem,
@@ -29,6 +31,9 @@ import {
   type MapFocusRequest,
 } from './FieldMap';
 import { FieldSummaryPanel } from './FieldSummaryPanel';
+import { LayerPanel } from './LayerPanel';
+import { ImageOverlayAligner } from './ImageOverlayAligner';
+import { ImportWizardModal } from '../import/ImportWizardModal';
 
 interface DraftShape {
   kind: 'obstacle' | 'zone';
@@ -223,6 +228,8 @@ export function MapView() {
   const [pendingBoundaryReplace, setPendingBoundaryReplace] = useState(false);
   const [draft, setDraft] = useState<DraftShape | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [importOpen, setImportOpen] = useState(false);
+  const [alignLayerId, setAlignLayerId] = useState<string | null>(null);
   const focusCounterRef = useRef(0);
 
   const activeFieldId = activeField?.id ?? null;
@@ -232,7 +239,63 @@ export function MapView() {
     setTool('select');
     setPendingBoundaryReplace(false);
     setDraft(null);
+    setAlignLayerId(null);
   }, [activeFieldId]);
+
+  const activeLayers = activeField?.layers ?? [];
+  const aligningLayer = alignLayerId
+    ? (activeLayers.find(
+        (layer) => layer.id === alignLayerId && layer.format === 'image_overlay'
+      ) ?? null)
+    : null;
+
+  const updateActiveLayers = (updater: (layers: ImportedLayer[]) => ImportedLayer[]) => {
+    if (!activeField) return;
+    const fieldId = activeField.id;
+    updateField(fieldId, (field) => ({ ...field, layers: updater(field.layers) }));
+  };
+
+  const handleToggleLayerVisibility = (layerId: string) => {
+    updateActiveLayers((layers) =>
+      layers.map((layer) =>
+        layer.id === layerId ? { ...layer, visible: !layer.visible } : layer
+      )
+    );
+  };
+
+  const handleLayerOpacityChange = (layerId: string, opacity: number) => {
+    const clamped = Math.min(1, Math.max(0, opacity));
+    updateActiveLayers((layers) =>
+      layers.map((layer) => {
+        if (layer.id !== layerId) return layer;
+        if (!layer.imageOverlay) return { ...layer, opacity: clamped };
+        return {
+          ...layer,
+          opacity: clamped,
+          imageOverlay: { ...layer.imageOverlay, opacity: clamped },
+        };
+      })
+    );
+  };
+
+  const handleOverlayPlacementChange = (
+    layerId: string,
+    placement: ImageOverlayPlacement
+  ) => {
+    updateActiveLayers((layers) =>
+      layers.map((layer) =>
+        layer.id === layerId && layer.format === 'image_overlay'
+          ? { ...layer, opacity: placement.opacity, imageOverlay: placement }
+          : layer
+      )
+    );
+  };
+
+  const handleDeleteLayer = (layerId: string) => {
+    updateActiveLayers((layers) => layers.filter((layer) => layer.id !== layerId));
+    setAlignLayerId((current) => (current === layerId ? null : current));
+    setNotice('Layer deleted.');
+  };
 
   const commitField = (fieldId: string, updater: (field: FieldRecord) => FieldRecord) => {
     // Every geometry mutation flows through applyRecalculatedGeometry() before persisting
@@ -463,6 +526,7 @@ export function MapView() {
               obstacleKind={obstacleKind}
               zoneColor={zoneColor}
               focusRequest={focusRequest}
+              overlayLayers={activeLayers}
               onToolChange={setTool}
               onCreatePolygon={handleCreatePolygon}
               onStagingChange={handleStagingChange}
@@ -516,7 +580,34 @@ export function MapView() {
           </div>
         </div>
 
-        <div className="min-w-0">
+        <div className="flex min-w-0 flex-col gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
+            <div className="min-w-0">
+              <p className="text-sm font-semibold text-slate-800">Imported Field Data</p>
+              <p className="text-[11px] text-slate-500">
+                ISOXML, Shapefile, KML/KMZ, GeoJSON, CSV yield points, or a screenshot overlay
+              </p>
+            </div>
+            <Button
+              size="sm"
+              variant="primary"
+              onClick={() => setImportOpen(true)}
+              disabled={!activeField}
+            >
+              <Upload className="h-3.5 w-3.5" aria-hidden="true" />
+              Import Data
+            </Button>
+          </div>
+
+          <LayerPanel
+            layers={activeLayers}
+            activeImageId={aligningLayer?.id ?? null}
+            onToggleVisibility={handleToggleLayerVisibility}
+            onOpacityChange={handleLayerOpacityChange}
+            onDeleteLayer={handleDeleteLayer}
+            onAlignImage={(layerId) => setAlignLayerId(layerId)}
+          />
+
           <FieldSummaryPanel
             onSampleLoaded={(field) => {
               focusOnField(field);
@@ -543,6 +634,22 @@ export function MapView() {
           onSaveZone={handleSaveZone}
         />
       )}
+
+      {importOpen && (
+        <ImportWizardModal
+          open={importOpen}
+          field={activeField}
+          onClose={() => setImportOpen(false)}
+          onImported={(message) => setNotice(message)}
+        />
+      )}
+
+      <ImageOverlayAligner
+        layer={aligningLayer}
+        open={Boolean(aligningLayer)}
+        onClose={() => setAlignLayerId(null)}
+        onChange={handleOverlayPlacementChange}
+      />
     </div>
   );
 }
