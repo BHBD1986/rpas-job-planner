@@ -5,6 +5,7 @@ import { Sidebar } from './Sidebar';
 import { TopBar } from './TopBar';
 import { MapView } from '../map/MapView';
 import { EquipmentWorkbench } from '../equipment/EquipmentWorkbench';
+import { PlannersView } from '../planners/PlannersView';
 import { CatalogEditorModal } from '../catalog/CatalogEditorModal';
 import { useWorkspaceStore } from '../../store/useWorkspaceStore';
 
@@ -104,6 +105,8 @@ export function AppShell() {
               <EquipmentWorkbench />
             ) : activeTab === 'map' ? (
               <MapView />
+            ) : activeTab === 'planners' ? (
+              <PlannersView />
             ) : (
               <Card
                 title={placeholder.title}
