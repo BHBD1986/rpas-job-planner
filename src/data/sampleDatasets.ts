@@ -124,7 +124,7 @@ function makeZone(
 }
 
 type YieldPointProperties = {
-  yield_bu_ac: number;
+  yield: number;
   zone: string;
 };
 
@@ -171,7 +171,7 @@ function buildYieldFeatures(config: YieldGridConfig): YieldFeature[] {
       features.push({
         type: 'Feature',
         id: `${config.featurePrefix}-${String(features.length + 1).padStart(3, '0')}`,
-        properties: { yield_bu_ac: value, zone: zone ? zone.id : 'reference' },
+        properties: { yield: value, zone: zone ? zone.id : 'reference' },
         geometry: { type: 'Point', coordinates: [lon, lat] },
       });
     }
@@ -181,7 +181,7 @@ function buildYieldFeatures(config: YieldGridConfig): YieldFeature[] {
 }
 
 function computeLayerStats(features: readonly YieldFeature[]): LayerStats {
-  const values = features.map((feature) => feature.properties.yield_bu_ac);
+  const values = features.map((feature) => feature.properties.yield);
   const count = values.length;
   const sum = values.reduce((total, value) => total + value, 0);
   return {
@@ -192,7 +192,12 @@ function computeLayerStats(features: readonly YieldFeature[]): LayerStats {
   };
 }
 
-function buildYieldLayer(id: string, name: string, features: YieldFeature[]): ImportedLayer {
+function buildYieldLayer(
+  id: string,
+  name: string,
+  features: YieldFeature[],
+  valueUnit: string,
+): ImportedLayer {
   const geojson: FeatureCollection<Point> = { type: 'FeatureCollection', features };
   return {
     id,
@@ -202,8 +207,8 @@ function buildYieldLayer(id: string, name: string, features: YieldFeature[]): Im
     visible: true,
     opacity: 1,
     colorScale: 'ryg',
-    valueProperty: 'yield_bu_ac',
-    valueUnit: 'bu/ac',
+    valueProperty: 'yield',
+    valueUnit,
     geojson,
     stats: computeLayerStats(features),
     importedAt: SAMPLE_DATASET_TIMESTAMP,
@@ -221,7 +226,7 @@ function summarizeZoneYields(zones: readonly ManagementZone[], features: readonl
     );
 
   const referenceYield = mean(
-    features.filter((feature) => !inAnyZone(feature)).map((feature) => feature.properties.yield_bu_ac),
+    features.filter((feature) => !inAnyZone(feature)).map((feature) => feature.properties.yield),
   );
 
   return zones.map((zone) => {
@@ -230,7 +235,7 @@ function summarizeZoneYields(zones: readonly ManagementZone[], features: readonl
       .filter((feature) =>
         pointInRing(feature.geometry.coordinates[0]!, feature.geometry.coordinates[1]!, zoneRing),
       )
-      .map((feature) => feature.properties.yield_bu_ac);
+      .map((feature) => feature.properties.yield);
     return { ...zone, observedYieldInZone: mean(inZone), referenceYield };
   });
 }
@@ -377,6 +382,7 @@ const vermilionSample: SampleDataset = {
       'vermilion-yield-2026',
       'Harvest yield monitor 2026 (synthetic)',
       vermilionYieldFeatures,
+      'bu/ac',
     ),
   ],
   recommendedPlanners: [
@@ -432,7 +438,7 @@ const lloydminsterObstacles: Obstacle[] = [
   ),
 ];
 
-const lloydminsterZones: ManagementZone[] = [
+const lloydminsterBaseZones: ManagementZone[] = [
   makeZone(
     'lloydminster-thin-hilltops',
     'Thin hilltops - frost-seed clover',
@@ -471,6 +477,24 @@ const lloydminsterZones: ManagementZone[] = [
   ),
 ];
 
+const lloydminsterYieldFeatures = buildYieldFeatures({
+  featurePrefix: 'lloydminster-yp',
+  seed: 2027,
+  bounds: { lonMin: -110.0113, lonMax: -110.00005, latMin: 53.2748, latMax: 53.28162 },
+  cols: 7,
+  rows: 6,
+  baseYield: 3200,
+  zonePenalties: {
+    'lloydminster-thin-hilltops': 800,
+    'lloydminster-willow': 1400,
+    'lloydminster-invasive-weed': 1100,
+  },
+  obstacles: lloydminsterObstacles,
+  zones: lloydminsterBaseZones,
+});
+
+const lloydminsterZones = summarizeZoneYields(lloydminsterBaseZones, lloydminsterYieldFeatures);
+
 const lloydminsterGrossAcres = round1(ringAreaAcres(lloydminsterBoundaryRing));
 
 const lloydminsterSample: SampleDataset = {
@@ -489,7 +513,14 @@ const lloydminsterSample: SampleDataset = {
   obstacles: lloydminsterObstacles,
   zones: lloydminsterZones,
   stagingPoint: { lat: 53.27455, lon: -110.0098, label: 'Approach staging - grid road approach (SW corner)' },
-  layers: [],
+  layers: [
+    buildYieldLayer(
+      'lloydminster-yield-2026',
+      'Forage biomass yield (synthetic)',
+      lloydminsterYieldFeatures,
+      'lb/ac',
+    ),
+  ],
   recommendedPlanners: [
     'Pasture seeding & blend planner',
     'Pasture herbicide planner',
@@ -599,7 +630,7 @@ const brandonSample: SampleDataset = {
   zones: brandonZones,
   stagingPoint: { lat: 49.84225, lon: -99.9585, label: 'Yard approach staging - municipal road (south edge)' },
   layers: [
-    buildYieldLayer('brandon-yield-2026', 'Harvest yield monitor 2026 (synthetic)', brandonYieldFeatures),
+    buildYieldLayer('brandon-yield-2026', 'Harvest yield monitor 2026 (synthetic)', brandonYieldFeatures, 'bu/ac'),
   ],
   recommendedPlanners: [
     'Yield-gap analysis',

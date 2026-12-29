@@ -167,9 +167,7 @@ describe('Prairie sampleDatasets', () => {
   });
 
   it('includes synthetic yield layers where in-zone mean yield is lower than reference yield', () => {
-    const cropSamples = createSampleFieldRecords().filter((f) => f.province !== 'SK');
-    expect(cropSamples).toHaveLength(2);
-    for (const field of cropSamples) {
+    for (const field of createSampleFieldRecords()) {
       const yieldLayer = field.layers.find((l) => l.role === 'yield');
       expect(yieldLayer).toBeDefined();
       expect(yieldLayer?.geojson?.features.length).toBeGreaterThanOrEqual(25);
