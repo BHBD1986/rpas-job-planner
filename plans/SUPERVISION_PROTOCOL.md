@@ -12,17 +12,17 @@
 | **Bounded Implementation Engineer** | **DeepSeek via `opencode run`** | Implements well-specified, self-contained subplans (catalogs, sample datasets, Vitest suites, UI forms, Recharts charts, print report views, docs) strictly inside assigned file boundaries. |
 
 ### Verified Local `opencode` Models
-- **Primary (low-cost/free):** `opencode/deepseek-v4.1-flash-free`
-- **Escalation (stronger reasoning fallback):** `deepseek/deepseek-v4-pro`
-- **Alternate fast tier:** `deepseek/deepseek-flash`
+- **Primary (authenticated DeepSeek):** `deepseek/deepseek-v4-pro`
+- **Fast alternate:** `deepseek/deepseek-flash`
 
-### Standard CLI Invocation Pattern
+### Standard CLI Invocation Pattern (Windows PowerShell)
+Always pipe `"" |` into `opencode run` in non-TTY subprocesses so stdin receives EOF immediately:
 ```powershell
-opencode run --model opencode/deepseek-v4.1-flash-free --title "SP0X - <Name>" --auto -f plans/SP0X-*.md "<bounded prompt>"
+"" | opencode run --model deepseek/deepseek-v4-pro --title "SP0X - <Name>" --auto -f plans/SP0X-*.md "<bounded prompt>"
 ```
 For a targeted fix pass on the same session:
 ```powershell
-opencode run --session <session-id> --model opencode/deepseek-v4.1-flash-free --auto "<specific audit fixes>"
+"" | opencode run --session <session-id> --model deepseek/deepseek-v4-pro --auto "<specific audit fixes>"
 ```
 
 ---
@@ -35,7 +35,7 @@ opencode run --session <session-id> --model opencode/deepseek-v4.1-flash-free --
 - Create a safety checkpoint commit if any preparatory edits were made (`checkpoint: pre-SP0X`).
 
 ### Step 2 — Bounded Dispatch (`opencode run`)
-- Invoke `opencode run` with `--model opencode/deepseek-v4.1-flash-free` (escalate to `deepseek/deepseek-v4-pro` only if a subplan has complex state/UI coordination or fails a retry).
+- Invoke `opencode run` with `"" |` and `--model deepseek/deepseek-v4-pro` (or `--model deepseek/deepseek-flash` for lightweight tasks).
 - Attach the exact subplan spec (`-f plans/SP0X-*.md`).
 - Explicitly list **Allowed Files** and **Forbidden Files** in the prompt.
 
@@ -100,8 +100,8 @@ All UI subplans (`SP04`–`SP10`) must reuse the primitives built in `SP01` (`sr
 
 | Subplan | Status | Executor / Model | Automated Gate | Audit Notes | Commit |
 | --- | --- | --- | --- | --- | --- |
-| `SP01` | Done | Antigravity | `typecheck` ok, `7/7` tests, `build` ok (237.9 kB) | Strict TS contracts, IndexedDB+Zod, 5 UI primitives, App Shell, GH Pages CI | `initial SP01 baseline` |
-| `SP02` | Pending | `opencode/deepseek-v4.1-flash-free` | — | — | — |
+| `SP01` | Done | Antigravity | `typecheck` ok, `7/7` tests, `build` ok (237.9 kB) | Strict TS contracts, IndexedDB+Zod, 5 UI primitives, App Shell, GH Pages CI | `a5bcce7` |
+| `SP02` | Done | `deepseek/deepseek-flash` (v4-pro stalled) | `typecheck` ok, `27/27` tests, `build` ok (237.9 kB) | 4 files in `src/data/` only; exact Cu/B & herbicide prices; 3 valid Prairie samples; zero mutation | `SP02 commit` |
 | `SP03` | Pending | Antigravity + `opencode/deepseek-v4.1-flash-free` | — | — | — |
 | `SP04` | Pending | Antigravity + `opencode/deepseek-v4.1-flash-free` | — | — | — |
 | `SP05` | Pending | Antigravity + `opencode/deepseek-v4.1-flash-free` | — | — | — |

@@ -148,11 +148,11 @@ rpas-job-planner/
 There is **NO DeepSeek integration inside the running student app**. Instead, **DeepSeek via `opencode run`** is used solely during *development* to keep coding costs minimal while **Antigravity actively supervises, dispatches, audits, and reviews every subplan** using the 5-step Git-checkpoint + diff audit + automated test gate workflow documented in [SUPERVISION_PROTOCOL.md](file:///c:/Users/kwkip/OneDrive%20-%20Lakeland%20College/Lakeland%20College/Teaching/BAT/Courses/Winter/W2027/PA%20300%20Precision%20Farming/RPAS%20Job%20Planner/plans/SUPERVISION_PROTOCOL.md).
 
 ### Verified Local `opencode` Models & Invocation
-- **Primary (low-cost/free):** `opencode/deepseek-v4.1-flash-free`
-- **Escalation (stronger reasoning fallback):** `deepseek/deepseek-v4-pro`
-- **Standard command pattern:**
+- **Primary (authenticated DeepSeek):** `deepseek/deepseek-v4-pro`
+- **Fast alternate:** `deepseek/deepseek-flash`
+- **Standard command pattern (PowerShell — pipe `"" |` for stdin EOF):**
   ```powershell
-  opencode run --model opencode/deepseek-v4.1-flash-free --title "SP0X - <Name>" --auto -f plans/SP0X-*.md "<bounded prompt>"
+  "" | opencode run --model deepseek/deepseek-v4-pro --title "SP0X - <Name>" --auto -f plans/SP0X-*.md "<bounded prompt>"
   ```
 
 ### Delegation Matrix
@@ -167,7 +167,7 @@ There is **NO DeepSeek integration inside the running student app**. Instead, **
 
 ### Supervised Execution Loop (Summary)
 1. **Pre-Flight Checkpoint (Antigravity):** Confirm clean `git status`, verify prerequisite contracts are locked.
-2. **Bounded Dispatch (`opencode run`):** Run `opencode run --model opencode/deepseek-v4.1-flash-free --auto -f plans/SP0X-*.md ...` with explicit allowed/forbidden file lists.
+2. **Bounded Dispatch (`opencode run`):** Run `"" | opencode run --model deepseek/deepseek-v4-pro --auto -f plans/SP0X-*.md ...` with explicit allowed/forbidden file lists.
 3. **Automated Gate (Antigravity):** Check `git status --short; git diff --stat` (reject unauthorized edits) and run `npm run typecheck; npm run test; npm run build`.
 4. **Coherence & Domain Audit (Antigravity):** Review the full diff against the 7 Coherence Invariants in [SUPERVISION_PROTOCOL.md](file:///c:/Users/kwkip/OneDrive%20-%20Lakeland%20College/Lakeland%20College/Teaching/BAT/Courses/Winter/W2027/PA%20300%20Precision%20Farming/RPAS%20Job%20Planner/plans/SUPERVISION_PROTOCOL.md) (contract fidelity, zero duplicated math in UI, PA 300 domain math, unit toggle, shared UI primitives, store/persistence, map hygiene).
 5. **Remediate or Sign Off (Antigravity):** Minor nits fixed directly; substantive issues sent back via `opencode run --session <id>` (max 2 retries before Antigravity takes over). Commit cleanly and log in `SUPERVISION_PROTOCOL.md`.
