@@ -8,6 +8,7 @@ import { EquipmentWorkbench } from '../equipment/EquipmentWorkbench';
 import { PlannersView } from '../planners/PlannersView';
 import { CatalogEditorModal } from '../catalog/CatalogEditorModal';
 import { ExportCenterView } from '../report/ExportCenterView';
+import { DashboardView } from '../dashboard/DashboardView';
 import { useWorkspaceStore } from '../../store/useWorkspaceStore';
 
 const TAB_PLACEHOLDERS: Record<
@@ -56,9 +57,7 @@ export function AppShell() {
   const hydrateFromDb = useWorkspaceStore((s) => s.hydrateFromDb);
   const hydrated = useWorkspaceStore((s) => s.hydrated);
   const activeTab = useWorkspaceStore((s) => s.activeTab);
-  const workspace = useWorkspaceStore((s) => s.workspace);
   const saveError = useWorkspaceStore((s) => s.saveError);
-  const updateWorkspaceMeta = useWorkspaceStore((s) => s.updateWorkspaceMeta);
   const catalogModalOpen = useWorkspaceStore((s) => s.catalogModalOpen);
 
   useEffect(() => {
@@ -102,6 +101,8 @@ export function AppShell() {
               <Card>
                 <p className="text-sm text-slate-500">Loading workspace from browser storage...</p>
               </Card>
+            ) : activeTab === 'dashboard' ? (
+              <DashboardView />
             ) : activeTab === 'equipment' ? (
               <EquipmentWorkbench />
             ) : activeTab === 'map' ? (
@@ -117,41 +118,6 @@ export function AppShell() {
                 actions={<Badge tone="emerald">{placeholder.subplan}</Badge>}
               >
                 <p className="text-sm text-slate-600">{placeholder.description}</p>
-
-                {activeTab === 'dashboard' && (
-                  <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
-                    <label className="flex flex-col gap-1">
-                      <span className="text-xs font-medium text-slate-700">Farm Name</span>
-                      <input
-                        type="text"
-                        value={workspace.farmName}
-                        onChange={(e) => updateWorkspaceMeta({ farmName: e.target.value })}
-                        className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-800 shadow-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-200"
-                        placeholder="e.g. Vermilion Creek Farm"
-                      />
-                    </label>
-                    <label className="flex flex-col gap-1">
-                      <span className="text-xs font-medium text-slate-700">Student Name</span>
-                      <input
-                        type="text"
-                        value={workspace.studentName}
-                        onChange={(e) => updateWorkspaceMeta({ studentName: e.target.value })}
-                        className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-800 shadow-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-200"
-                        placeholder="Your name"
-                      />
-                    </label>
-                    <label className="flex flex-col gap-1">
-                      <span className="text-xs font-medium text-slate-700">Student ID</span>
-                      <input
-                        type="text"
-                        value={workspace.studentId}
-                        onChange={(e) => updateWorkspaceMeta({ studentId: e.target.value })}
-                        className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-800 shadow-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-200"
-                        placeholder="Optional ID"
-                      />
-                    </label>
-                  </div>
-                )}
               </Card>
             )}
           </div>
