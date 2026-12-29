@@ -3,6 +3,8 @@ import { Droplets, FlaskConical, Leaf, Wheat } from 'lucide-react';
 import { Badge, CalloutBanner, Card } from '../ui';
 import { PastureSeedPlanner } from './PastureSeedPlanner';
 import { PastureHerbicidePlanner } from './PastureHerbicidePlanner';
+import { MicronutrientPlanner } from './MicronutrientPlanner';
+import { FallHerbicidePlanner } from './FallHerbicidePlanner';
 import type { PlannerType } from '../../types/planners';
 
 type PlannerTab = PlannerType;
@@ -31,7 +33,7 @@ const PLANNER_TABS: ReadonlyArray<PlannerTabDef> = [
     label: 'Soil Micronutrients',
     shortLabel: 'Micronutrients',
     icon: FlaskConical,
-    available: false,
+    available: true,
   },
   {
     id: 'fall_herbicide',
@@ -39,7 +41,7 @@ const PLANNER_TABS: ReadonlyArray<PlannerTabDef> = [
     label: 'Fall Granular Herbicide',
     shortLabel: 'Fall Herbicide',
     icon: Wheat,
-    available: false,
+    available: true,
   },
   {
     id: 'pasture_herbicide',
@@ -186,10 +188,13 @@ export function PlannersView() {
       >
         {activePlanner === 'pasture_seed' ? (
           <PastureSeedPlanner />
+        ) : activePlanner === 'micronutrient' ? (
+          <MicronutrientPlanner />
+        ) : activePlanner === 'fall_herbicide' ? (
+          <FallHerbicidePlanner />
         ) : activePlanner === 'pasture_herbicide' ? (
           <PastureHerbicidePlanner />
         ) : placeholder ? (
-          // SP08: replace these placeholder branches with <MicronutrientPlanner /> and <FallHerbicidePlanner />.
           <PlannerPlaceholderCard placeholder={placeholder} />
         ) : null}
       </div>

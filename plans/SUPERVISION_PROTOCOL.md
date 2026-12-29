@@ -107,6 +107,6 @@ All UI subplans (`SP04`–`SP10`) must reuse the primitives built in `SP01` (`sr
 | `SP05` | Done | Antigravity (`9c7186b`) + `deepseek/deepseek-flash` (`--standalone`) | `typecheck` ok, `75/75` tests, `build` ok | ISOXML/SHP/KML/GeoJSON/CSV/PNG importers, Turf yield-gap, `L.canvas()` renderer, rotatable overlay, zero `: any` | `SP05 commit` |
 | `SP06` | Done | `deepseek/deepseek-flash` (`--standalone`) | `typecheck` ok, `75/75` tests, `build` ok | Ownership vs. Custom, Recharts Break-Even, TC >25 kg SFOC, 6-tab Catalog Editor, zero `: any` | `SP06 commit` |
 | `SP07` | Done | `deepseek/deepseek-flash` (`--standalone`) | `typecheck` ok, `75/75` tests, `build` ok | Shared planner UI, Planner 1 (UFA/SpeedyDrone), Planner 4 (blank Blue Book + Water-Efficacy + PMRA), zero `: any` | `SP07 commit` |
-| `SP08` | Pending | `opencode/deepseek-v4.1-flash-free` | — | — | — |
+| `SP08` | Done | `deepseek/deepseek-flash` (`--standalone`) | `typecheck` ok, `75/75` tests, `build` ok | Planners 2 & 3 (Cu 5%=20x, B 10%=10x, blank Blue Book, YieldGapBadge, Spot vs Whole-Field), zero `: any` | `SP08 commit` |
 | `SP09` | Pending | Antigravity + `opencode/deepseek-v4.1-flash-free` | — | — | — |
 | `SP10` | Pending | Antigravity + `opencode/deepseek-v4.1-flash-free` | — | — | — |
