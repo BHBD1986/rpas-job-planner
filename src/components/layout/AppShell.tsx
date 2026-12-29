@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
-import { Badge, Button, CalloutBanner, Card } from '../ui';
+import { Badge, CalloutBanner, Card } from '../ui';
 import { Sidebar } from './Sidebar';
 import { TopBar } from './TopBar';
 import { MapView } from '../map/MapView';
+import { EquipmentWorkbench } from '../equipment/EquipmentWorkbench';
+import { CatalogEditorModal } from '../catalog/CatalogEditorModal';
 import { useWorkspaceStore } from '../../store/useWorkspaceStore';
 
 const TAB_PLACEHOLDERS: Record<
@@ -56,7 +58,6 @@ export function AppShell() {
   const saveError = useWorkspaceStore((s) => s.saveError);
   const updateWorkspaceMeta = useWorkspaceStore((s) => s.updateWorkspaceMeta);
   const catalogModalOpen = useWorkspaceStore((s) => s.catalogModalOpen);
-  const setCatalogModalOpen = useWorkspaceStore((s) => s.setCatalogModalOpen);
 
   useEffect(() => {
     void hydrateFromDb();
@@ -99,6 +100,8 @@ export function AppShell() {
               <Card>
                 <p className="text-sm text-slate-500">Loading workspace from browser storage...</p>
               </Card>
+            ) : activeTab === 'equipment' ? (
+              <EquipmentWorkbench />
             ) : activeTab === 'map' ? (
               <MapView />
             ) : (
@@ -149,40 +152,7 @@ export function AppShell() {
         </main>
       </div>
 
-      {catalogModalOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Price Catalog"
-        >
-          <Card
-            title="Price Catalog Editor"
-            subtitle="Full editable catalog arrives in Subplans SP02 & SP06."
-            className="w-full max-w-lg"
-            actions={
-              <Button
-                size="sm"
-                variant="ghost"
-                onClick={() => setCatalogModalOpen(false)}
-                aria-label="Close catalog modal"
-              >
-                <X className="h-4 w-4" />
-              </Button>
-            }
-          >
-            <p className="text-sm text-slate-600">
-              All course-default Canadian equipment, seed, micronutrient, and herbicide prices
-              will be loaded from <code>src/data/catalog.json</code> and editable here.
-            </p>
-            <div className="mt-4 flex justify-end">
-              <Button variant="primary" size="sm" onClick={() => setCatalogModalOpen(false)}>
-                Close
-              </Button>
-            </div>
-          </Card>
-        </div>
-      )}
+      {catalogModalOpen && <CatalogEditorModal />}
     </div>
   );
 }
