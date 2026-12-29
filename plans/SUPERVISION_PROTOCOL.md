@@ -103,7 +103,7 @@ All UI subplans (`SP04`–`SP10`) must reuse the primitives built in `SP01` (`sr
 | `SP01` | Done | Antigravity | `typecheck` ok, `7/7` tests, `build` ok (237.9 kB) | Strict TS contracts, IndexedDB+Zod, 5 UI primitives, App Shell, GH Pages CI | `a5bcce7` |
 | `SP02` | Done | `deepseek/deepseek-flash` | `typecheck` ok, `27/27` tests, `build` ok | 4 files in `src/data/` only; exact Cu/B & herbicide prices; 3 valid Prairie samples; test cleanup in `ae5e372` | `0a487ac` |
 | `SP03` | Done | Antigravity (`ae5e372`) + `deepseek/deepseek-flash` (`--standalone`) | `typecheck` ok, `64/64` tests, `build` ok (237.9 kB) | 7 pure TS engines (zero DOM/React) + 48 strict numeric Vitest assertions; zero unauthorized edits | `SP03 commit` |
-| `SP04` | Pending | Antigravity + `opencode/deepseek-v4.1-flash-free` | — | — | — |
+| `SP04` | Done | Antigravity (`4020d66`) + `deepseek/deepseek-flash` (`--standalone`) | `typecheck` ok, `72/72` tests, `build` ok | DLS W1–W6, Turf v7 clipping/ferry, Esri imagery, `L.divIcon`, Geoman draw/edit, zero `: any` | `SP04 commit` |
 | `SP05` | Pending | Antigravity + `opencode/deepseek-v4.1-flash-free` | — | — | — |
 | `SP06` | Pending | `opencode/deepseek-v4.1-flash-free` | — | — | — |
 | `SP07` | Pending | `opencode/deepseek-v4.1-flash-free` | — | — | — |

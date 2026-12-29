@@ -3,6 +3,7 @@ import { X } from 'lucide-react';
 import { Badge, Button, CalloutBanner, Card } from '../ui';
 import { Sidebar } from './Sidebar';
 import { TopBar } from './TopBar';
+import { MapView } from '../map/MapView';
 import { useWorkspaceStore } from '../../store/useWorkspaceStore';
 
 const TAB_PLACEHOLDERS: Record<
@@ -98,6 +99,8 @@ export function AppShell() {
               <Card>
                 <p className="text-sm text-slate-500">Loading workspace from browser storage...</p>
               </Card>
+            ) : activeTab === 'map' ? (
+              <MapView />
             ) : (
               <Card
                 title={placeholder.title}
