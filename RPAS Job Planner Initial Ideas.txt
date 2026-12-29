@@ -1,0 +1,51 @@
+The purpose of this tool is to plan and analyze application scenarios using an RPAS tool. To see if these tools can offer economic advantages to management of problems vs other solutions. To explore and illustrate precision land management.
+
+Users can compare purchasing a UAV or using custom applicators. The setup is simple for the custom applicators. If looking at purchasing scenario then user needs to put in more info to break the cost out over the acres that they would use this hardware to manage. Helps to illustrate consideration for buying own hardware vs custom applicator. Starting prices can be found at https://auav.ca/spraying/
+
+If the user is setting up for evaluating ownership then give them options of aircraft that are available in Canada, battery options, generator to keep up, and mixing system (say $10k for mixing system). Assume they have a truck and trailer available. 
+
+
+Students are going to set this up for their own fields and pastures. They set each one up as a project. They can use a base map (Alberta, Saskatchewan, Manitoba) to outline their field boundaries and impassable areas and build plans.
+
+1. Pasture seeding planner - tame pastures
+- consider info from https://www.speedydrone.ca/blogs/dji-agriculture-a-smarter-farm/pasture-overseeding-drone-canada
+- students can setup different zones and then apply a different species composition
+- allows for precision management of overseeding
+- calculate cost of seeding mix and cost of application 
+- uses spreader for pasture seed mixes
+- cost of seed can be found here https://ufa.com/myUFA/Animals/Animal-Nutrition/Range-and-Pasture/c/range-and-pasture
+- users enter in expected improvements in forage yield and assign a value to this to generate their ROI and economic analysis
+- assumes it too rough for alternatives so the comparison is to doing nothing or helicopter application
+
+2. Soil micronutrient application planner - for wheat-canola-barley rotation
+- assumes micronutrient deficiencies are localized to certain locations in a field (topography, soil type, management)
+- uses yield maps, NDVI, soil tests for different zones
+- user marks out the areas for application and sets the rates
+- produce application map to put into DJI controller
+- cost of application per acre, per field for product and application costs
+- expected yield improvement (interpolate from surrounding areas) is used to determine ROI and payback period
+- generate pay back calculations, ROI, etc...
+- uses spreader for granular micronutrient application
+- Ruffin Tuff Cu 5% $16.53/lb-Cu granular, AMP Boron 10  $12/lb-B
+- cost comparison is to using custom spin spreader or floater
+
+3. Fall applied herbicide planner - for wheat-canola-barley rotation
+- uses yield maps, NDVI, and identifies areas that have annual weed problems
+- users mark out problem areas and set application rates
+- produce application map to put into DJI controller
+- cost of application per acre, per field for product and application costs
+- expected yield improvement (interpolate from surrounding areas)
+- generate pay back calculations, ROI, etc...
+- uses spreader for dry granular herbicides ahead of heavy harrows in crop land
+- users use the blue book to determine rates of application
+- comparison is to using custom spin spreader or floater or valmar (any custom ground applicator cost would do)
+
+4. Pasture herbicide application planner - for tame pasture management
+- Reclaim II ($58.353, Restore II ($44.79), Grazon XC ($65.38/ac)
+- users map out the acres that they would apply the herbicide too (Reclaim and Grazon XC for woody control, Restore II for invasive weeds [ non woody in pasture]
+- user has to look up herbicides in the blue book to determine application rates and water volume
+- that information infors the flight planning and cost of the job but can also impact efficiacy (higher water volume might get better application but takes more flight time)
+- users enter in expected improvements in forage yield and assign a value to this to generate their ROI and economic analysis
+- assumes it too rough for alternatives so the comparison is to doing nothing or helicopter application
+
+
